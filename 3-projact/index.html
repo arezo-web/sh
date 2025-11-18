@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>third project</title>
+    <link rel="stylesheet" href="sh-pj-3.css">
+     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.15.0/dist/cdn.min.js"></script>
+        
+    <!-- Resources -->
+    <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/xy.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+
+        
+    <!-- Resources -->
+    <script src="https://cdn.amcharts.com/lib/5/index.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/percent.js"></script>
+    <script src="https://cdn.amcharts.com/lib/5/themes/Animated.js"></script>
+
+    <script src="chart.js"></script>
+    <script src="chart2.js"></script>
+    <script src="javas.js"></script>
+</head>
+<body class="text-capitalize">
+
+    <section x-data="toggleSidebar">
+        <aside x-cloak :class="open || 'inactive'">
+            <div class="d-flex align-items-center justify-content-between justify-content-lg-center">
+                <h3>tesla.Inc</h3>
+                <i @click="toggle" class="fa fa-times d-lg-none  fa-2x"></i>
+            </div>
+
+            <div class="mt-4 links">
+                <ul class="list-unstyled">
+                    <li class="sidebar-item active my-3">
+                        <a href="third.html" class="sidebar-link">
+                            <i class="fa fa-phone"></i>
+                            <span class="mx-2">داشبورد</span>
+                        </a>
+                    </li>
+                    
+                    <li x-data="dropdown" class="sidebar-item my-3">
+                        <div @click="toggle" href="third.html" class="sidebar-link d-flex justify-content-between">
+                            <div>
+                              <i class="fa fa-store"></i>
+                              <span class="mx-2">فروشگاه</span>
+                            </div>
+                            <i class="fa fa-angle-down"></i>
+                        </div>
+                        <ul x-show="open" x-transition class="childul">
+                            <li class="chlidli">
+                                <a href="copy.html">محصولات </a>
+                            </li>
+                            <li class="chlidli">
+                                <a href="">محصولات درجه دوم</a>
+                            </li>
+                            <li class="chlidli">
+                                <a href="">محصولات پرفروش</a>
+                            </li>
+                        </ul>
+
+                        
+                    </li>
+
+                    <li x-data="dropdown" class="sidebar-item my-3">
+                        <div @click="toggle" href="third.html" class="sidebar-link d-flex justify-content-between">
+                            <div>
+                              <i class="fa fa-box"></i>
+                              <span class="mx-2">محصولات</span>
+                            </div>
+                            <i class="fa fa-angle-down"></i>
+                        </div>
+                        <ul x-show="open" x-transition class="childul">
+                            <li class="chlidli">
+                                <a href="">محصولات</a>
+                            </li>
+                            <li class="chlidli">
+                                <a href="">محصولات درجه دوم</a>
+                            </li>
+                            <li class="chlidli">
+                                <a href="">محصولات پرفروش</a>
+                            </li>
+                        </ul>
+
+                        
+                    </li>
+
+                    <li x-data="dropdown" class="sidebar-item my-3">
+                        <div @click="toggle" href="third.html" class="sidebar-link d-flex justify-content-between">
+                            <div>
+                              <i class="fa fa-gift"></i>
+                              <span class="mx-2">شفارشات</span>
+                            </div>
+                            <i class="fa fa-angle-down"></i>
+                        </div>
+                        <ul x-show="open" x-transition class="childul">
+                            <li class="chlidli">
+                                <a href="">محصولات</a>
+                            </li>
+                            <li class="chlidli">
+                                <a href="">محصولات پرفروش</a>
+                            </li>
+                            <li class="chlidli">
+                                <a href="">محصولات درجه دوم</a>
+                            </li>
+                        </ul>
+
+                        
+                    </li>
+
+                     <li class="sidebar-iteئ my-3">
+                        <a href="third.html" class="sidebar-link">
+                            <i class="fa fa-percent"></i>
+                            <span class="mx-2">تخفیف
+                            </span>
+                        </a>
+                    </li>
+
+                  
+
+                      <li class="sidebar-iteئ my-3">
+                        <a href="third.html" class="sidebar-link">
+                            <i class="fa fa-credit-card"></i>
+                            <span class="mx-2">تکت
+                            </span>
+                        </a>
+                    </li>
+
+                      <li x-data="dropdown" class="sidebar-item my-3">
+                        <div @click="toggle" href="third.html" class="sidebar-link d-flex justify-content-between">
+                            <div>
+                              <i class="fa fa-users"></i>
+                              <span class="mx-2"> کاربران</span>
+                            </div>
+                            <i class="fa fa-angle-down"></i>
+                        </div>
+                        <ul x-show="open" x-transition class="childul">
+                            <li class="chlidli">
+                                <a href="">لینک اول</a>
+                            </li>
+                            <li class="chlidli">
+                                <a href="">لینک دوم</a>
+                            </li>
+                            
+                        </ul>
+
+                    </li>
+
+                       <li x-data="dropdown" class="sidebar-item my-3">
+                        <div @click="toggle" href="third.html" class="sidebar-link d-flex justify-content-between">
+                            <div>
+                              <i class="fa fa-comment"></i>
+                              <span class="mx-2"> نظرات</span>
+                            </div>
+                            <i class="fa fa-angle-down"></i>
+                        </div>
+                        <ul x-show="open" x-transition class="childul">
+                            <li class="chlidli">
+                                <a href="">لینک اول</a>
+                            </li>
+                            <li class="chlidli">
+                                <a href="">لینک دوم</a>
+                            </li>
+                            
+                        </ul>
+
+                    </li>
+
+                </ul>
+            </div>
+            
+        </aside>
+
+        <main :class="open || 'active'">
+            <header class="d-flex p-3 justify-content-between align-items-center">
+                <i @click="toggle" class="fa fa-bars"></i>
+
+                <div class="d-flex justify-content-center align-items-center">
+                    <div class="dropdown">
+                        <div class="dropdown-toggle" data-bs-toggle="dropdown">
+                            <span class="badge bg-danger text-light position-absolute bottom-50 start-50 trnaslate-middle rounded-pill mx-1">9</span>
+                            <i class="fa fa-envelope fs-5"></i>
+                        </div>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">پیام ها </a></li>
+                            <li><a class="dropdown-item" href="#">لیست پیام ها </a></li>
+                            <li><a class="dropdown-item" href="#">مخاطبان </a></li>
+                        </ul>
+                    </div>
+                    <div class="dropdown mx-4">
+                        <div class="dropdown-toggle" data-bs-toggle="dropdown">
+                            <i class="fa fa-bell fs-5"></i>
+                        </div>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">پیام ها </a></li>
+                            <li><a class="dropdown-item" href="#">لیست پیام ها </a></li>
+                            <li><a class="dropdown-item" href="#">مخاطبان </a></li>
+                        </ul>
+                    </div>
+                    <div class="dropdown">
+                        <div class="dropdown-toggle profile d-flex align-items-center" data-bs-toggle="dropdown">
+                            <img src="ph-6.jpg" alt="" class="img-fluid1">
+                            <span class="mx-1">
+                                <h6 class="m-0">سوپرایز</h6>
+                                <p class="m-0">پرسرعت ترین موتورها</p>
+                            </span>
+                        </div>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">پروفایل <i class="fa fa-user"></i></a></li>
+                            <li><a class="dropdown-item" href="#">نظرات کاربران <i  class="fa fa-comment"></i></a></li>
+                            <li><a class="dropdown-item" href="#">ایجاد حساب <i class="fa fa-credit-card"></i></a></li>
+                            <hr class="mt-0">
+                            <li><a class="dropdown-item" href="#"> خروج <i class="fa fa-"></i></a></li>
+        
+                        </ul>
+                    </div>
+                </div>
+            </header>
+
+            <section class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 col-md-8 p-2">
+                        <div class="row">
+                            <div class="col-lg-3 col-md-3 col-sm-6">
+                                <div class="card p-1">
+                                  <div class="d-flex align-items-center">
+                                      <div class="iconbg">
+                                        <i class="fa fa-eye"></i>
+                                      </div>
+                                      <div class="mx-2">
+                                        <p class="my-0"> بازدید ها</p>
+                                        <h4 class="my-0" id="first"></h4>
+                                      </div>
+                                  </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-3 col-sm-6">
+                                <div class="card p-1">
+                                  <div class="d-flex align-items-center">
+                                      <div class="iconbg">
+                                        <i class="fa fa-comment"></i>
+                                      </div>
+                                      <div class="mx-2">
+                                        <p class="my-0"> نظرات</p>
+                                        <h4 class="my-0" id="second"></h4>
+                                      </div>
+                                  </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-3 col-sm-6">
+                                <div class="card p-1">
+                                  <div class="d-flex align-items-center">
+                                      <div class="iconbg">
+                                        <i class="fa fa-users"></i>
+                                      </div>
+                                      <div class="mx-2">
+                                        <p class="my-0">کاربران </p>
+                                        <h4 class="my-0" id="third"></h4>
+                                      </div>
+                                  </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-md-3 col-sm-6">
+                                <div class="card p-1">
+                                  <div class="d-flex align-items-center">
+                                      <div class="iconbg">
+                                        <i class="fa fa-bookmark"></i>
+                                      </div>
+                                      <div class="mx-2">
+                                        <p class="my-0"> رضایت </p>
+                                        <h4 class="my-0" id="forth"></h4>
+                                      </div>
+                                  </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row pt-4">
+                            <div class="col-lg-12 col-md-12">
+                                <div class="card p-2">
+                                    <h5>نمودار فروشات</h5>
+                                    <div class="card-body">
+                                        <div id="chartdiv" class="w-100"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row mt-3">
+                            <div class="col-lg-4 col-md-4">
+                                <div class="card p-1">
+                                    <h5> فروشات</h5>
+                                    <div class="card-body">
+                                      <div>
+                                            <div class="progress">
+                                                <div class="progress-bar bg-primary  w-75">75%</div>
+                                            </div>
+                                            <p class="m-0">مدل موتور speed-2023</p>
+                                      </div>
+                                      <hr>
+                                      <div>
+                                            <div class="progress">
+                                                <div class="progress-bar bg-warning  w-75">50%</div>
+                                            </div>
+                                            <p class="m-0">مدل موتور speed-2025</p>
+                                      </div>
+                                      <hr>
+                                      <div>
+                                            <div class="progress">
+                                                <div class="progress-bar bg-success  w-100">100%</div>
+                                            </div>
+                                            <p class="m-0">مدل موتور speed-2024</p>
+                                      </div>
+                                      <hr>
+                                      <div>
+                                            <div class="progress">
+                                                <div class="progress-bar bg-danger  w-75">75%</div>
+                                            </div>
+                                            <p class="m-0">مدل موتور speed-2025</p>
+                                      </div>
+                                      
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-8 col-md-8">
+                                <div class="card p-2">
+                                    <h4>نظرات مشتریان</h4>
+                                    <div class="table-responsive">
+                                        <table class="table table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>تصویر</th>
+                                                    <th>نام</th>
+                                                    <th>نظر</th>
+                                                </tr>
+                                            </thead>
+
+                                            <tbody>
+                                                <tr>
+                                                    <td><img src="pro-2.jpg" alt="" class="img3"></td>
+                                                    <td>مانیا</td>
+                                                    <td>از نظر من این مدل موتور عالی  پر سرعت هست و برای مسابفات واقعا عالی هست ،پیشنهاد میکنم خریداری کنید..</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><img src="pro-1.jpg" alt="" class="img3"></td>
+                                                    <td>اورهان</td>
+                                                    <td>از نظر من این مدل موتور عالی  پر سرعت هست و برای مسابفات واقعا عالی هست ،پیشنهاد میکنم خریداری کنید..</td>
+                                                </tr>
+                                                <tr>
+                                                    <td><img src="pro-3.jpg" alt="" class="img3"></td>
+                                                    <td>ناتاشا</td>
+                                                    <td>از نظر من این مدل موتور عالی  پر سرعت هست و برای مسابفات واقعا عالی هست ،پیشنهاد میکنم خریداری کنید..</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-3 me-3 p-2">
+                        <div class="card p-4">
+                            <div class=" d-flex align-items-center">
+                                <img src="ph-1.jpg" alt="" class="img2">
+                                <div class="mx-2">
+                                    <p class="my-0">speed</p>
+                                    <p class="my-0">2025</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card p-4 mt-2">
+                            <h5>  پرفروش ترین محصولات</h5>
+                             <div class=" d-flex align-items-center my-3">
+                                <img src="ph-2.jpg" alt="" class="img2">
+                                <div class="mx-2">
+                                    <p class="my-0">2024</p>
+                                    <p class="my-0">Model-speed</p>
+                                </div>
+                            </div>
+                             <div class=" d-flex align-items-center my-3">
+                                <img src="ph-3.jpg" alt="" class="img2">
+                                <div class="mx-2">
+                                    <p class="my-0">2024</p>
+                                    <p class="my-0">Model-DUCATI</p>
+                                </div>
+                            </div>
+                             <div class=" d-flex align-items-center my-3">
+                                <img src="ph-4.jpg" alt="" class="img2">
+                                <div class="mx-2">
+                                    <p class="my-0">2023</p>
+                                    <p class="my-0">Model-HCL</p>
+                                </div>
+                            </div>
+
+                            <button class="btn btn-outline-info w-100 mt-2">نمایش </button>
+
+                            
+                        </div>
+
+                        <div class="card p-2 mt-2">
+                            <h4>عنوان</h4>
+                            <div class="card-body">
+                                <div id="chartdiv2"></div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+                
+            </section>
+        </main>
+    </section>
+
+
+
+
+ 
+</body>
+</html>

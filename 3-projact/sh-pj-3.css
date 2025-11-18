@@ -1,0 +1,157 @@
+aside{
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    transition: all 0.5s ease-out;
+    background-color: white;
+    padding: 20px;
+    z-index: 99;
+    overflow-y: hidden;
+}
+aside:hover{
+    overflow-y: auto;
+}
+::-webkit-scrollbar{
+    width: 6px;
+}
+::-webkit-scrollbar-track{
+    background-color: white;
+}
+
+::-webkit-scrollbar-thumb{
+    background-color: rgb(184, 181, 181);
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover{
+    background-color: rgb(104, 103, 103);
+}
+main{
+    /* height: 100vh;
+    background-color: skyblue; */
+    transition: all 0.5s ease-out;
+    background-color: rgba(217, 228, 231, 0.815);
+}
+
+@media (min-width: 992px) {
+    main{
+        margin-right: 250px;
+    }
+}
+
+main.active{
+    margin-right: 0;
+}
+
+aside.inactive{
+    margin-right: -250px;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+.links >ul{
+    padding: 0px;
+}
+.links .sidebar-link{
+    text-decoration: none;
+    display: flex;
+    padding: 10px;
+    color: black;
+    align-items: center;
+    border-radius: 10px;
+    transition: all 0.5s;
+}
+
+.links .sidebar-item.active .sidebar-link{
+    background-color: blue;
+    color: white;
+}
+.links .sidebar-link:hover{
+    background-color: skyblue;
+}
+
+
+.childul{
+    list-style-type: none;
+    padding: 0px;
+}
+
+.chlidli a{
+    text-decoration: none;
+    padding: 0.7rem 1.5rem;
+    display: block;
+    color: black;
+    transition: all 0.3s;
+}
+
+.chlidli a:hover{
+    margin-right: 0.3rem;
+}
+
+.fa-bars{
+    font-size: 30px;
+}
+
+a, i{
+    cursor: pointer;
+}
+
+.iconbg{
+    padding: 15px;
+    background-color: gainsboro;
+    border-radius: 7px;
+
+}
+
+
+/* section */
+
+.img-fluid1{
+    width: 45px;
+    height: 45px;
+    border-radius: 100%;
+}
+
+.profile::after{
+    display: none;
+}
+
+.img2{
+    width: 55px;
+    height: 55px;
+    border-radius: 100%;
+}
+.img3{
+    width: 45px;
+    height: 45px;
+    border-radius: 100%;
+}
+#chartdiv{
+    height: 400px;
+}
+
+#chartdiv2{
+    height: 250px;
+}
+
+.card{
+    border: none;
+}
+
+
+/* copy */
+
+.link1 a{
+    text-decoration: none;
+    color: black;
+}
+
+.btnlight{
+    width: 100px;
+    background-color: gainsboro;
+}
+
+.vh{
+    height: 100vh;
+}
